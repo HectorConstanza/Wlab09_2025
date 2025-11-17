@@ -3,7 +3,7 @@ import { pool } from "../data/bd/conexion.js";
 export const deleteUser = (req, res) => {
   const id = parseInt(req.params.id);
 
-  db.query("DELETE FROM users WHERE id = $1", [id], (error, results) => {
+  pool.query("DELETE FROM users WHERE id = $1", [id], (error, results) => {
     if (error) {
       throw error;
     }

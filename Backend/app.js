@@ -14,7 +14,7 @@ const app = express();
 app.use(bodyParser.json());
 app.use(cors());
 
-app.use('/api', userRoutes);
+app.use('/', userRoutes);
 
 app.listen(PORT, () =>
   console.log(`Server running at http://localhost:${PORT}`)

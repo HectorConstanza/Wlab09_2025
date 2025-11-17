@@ -3,13 +3,13 @@ import { pool } from "../data/bd/conexion.js";
 
 export const getUsers = async (req, res) => {
   const { order } = req.query;
-  if (order === "asc") return await getUsersAsc(eq, res);
+  if (order === "asc") return await getUsersAsc(req, res);
 
-  await getUsersDesc(eq, res);
+  await getUsersDesc(req, res);
 };
 
 export const getUsersDesc = async (req, res) => {
-  db.query("SELECT * FROM users ORDER BY name DESC", async (error, results) => {
+  pool.query("SELECT * FROM users ORDER BY name DESC", async (error, results) => {
     if (error) {
       throw error;
     }
@@ -26,7 +26,7 @@ export const getUsersDesc = async (req, res) => {
 };
 
 export const getUsersAsc = async (req, res) => {
-  db.query("SELECT * FROM users ORDER BY name ASC", async (error, results) => {
+  pool.query("SELECT * FROM users ORDER BY name ASC", async (error, results) => {
     if (error) {
       throw error;
     }
@@ -45,7 +45,7 @@ export const getUsersAsc = async (req, res) => {
 export const getUserById = (req, res) => {
   const id = parseInt(req.params.id);
 
-  db.query("SELECT * FROM users WHERE id = $1", [id], (error, results) => {
+  pool.query("SELECT * FROM users WHERE id = $1", [id], (error, results) => {
     if (error) {
       throw error;
     }

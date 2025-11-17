@@ -10,7 +10,7 @@ import { JWT_SECRET } from "../keys/keys.js";
 
 export const SingIn = async (req, res) => {
   const { email, password } = req.body;
-  db.query(
+  pool.query(
     "SELECT * FROM users WHERE email = $1",
     [email],
     async (error, results) => {

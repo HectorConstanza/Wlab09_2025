@@ -9,7 +9,7 @@ export const SingUp = async (req, res) => {
 
   const hashGenerated = await generateHash(password);
 
-  db.query(
+  pool.query(
     "INSERT INTO users (name, email, password) VALUES ($1, $2, $3) RETURNING *",
     [name, email, hashGenerated],
     (error, results) => {
